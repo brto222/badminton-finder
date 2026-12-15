@@ -1,26 +1,24 @@
 import styles from './Header.module.css';
+import { Link, NavLink } from 'react-router';
 export default function Header() {
-  const currentPath = window.location.pathname;
   return (
     <header className={styles.header}>
-      <a href="/" className={styles.wordmark}>
+      <Link to="/" className={styles.wordmark}>
         BADMINTON FINDER
-      </a>
+      </Link>
 
       <nav aria-label="Primary">
         <ul className={styles.navList}>
           <li>
-            <a href="/" className={styles.navLink}
-              aria-current={currentPath === "/" ? "page" : undefined}>
+            <NavLink to="/" className={styles.navLink}>
               Home
-            </a>
+            </NavLink>
           </li>
 
           <li>
-            <a href="/about" className={styles.navLink}
-            aria-current={currentPath === "/about" ? "page" : undefined}>
+            <NavLink to="/about" className={styles.navLink}>
                 About
-            </a>
+            </NavLink>
           </li>
 
         </ul>

@@ -1,4 +1,5 @@
 import styles from './FeatureCard.module.css';
+import { Link } from 'react-router';
 interface FeatureCardProps {
     title: string;
     description: string;
@@ -9,11 +10,11 @@ interface FeatureCardProps {
 
 export default function FeatureCard(props: FeatureCardProps) {
     return(        
-        <a href={props.href} className={styles.card}>
+        <Link to={props.href} className={styles.card}>
             <div className={styles.imageFrame}>
 
             <img src={props.image} alt ={props.imageAlt}/>
-            
+
             </div>
 
             <h2> {props.title} </h2>
@@ -23,6 +24,6 @@ export default function FeatureCard(props: FeatureCardProps) {
                     →
                 </span>
             </div>
-        </a>
+        </Link>
     );
 }
